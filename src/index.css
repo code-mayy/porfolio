@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 0%;
+
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 0%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 0% 0%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+
+    --radius: 0px;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 0 0% 0%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 0%;
+    --sidebar-ring: 0 0% 0%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+@layer components {
+  .ink-text {
+    @apply relative overflow-hidden;
+  }
+
+  .ink-text::after {
+    content: '';
+    @apply absolute inset-0 bg-foreground transform translate-x-[-101%] transition-transform duration-300 ease-out;
+  }
+
+  .ink-text:hover::after {
+    @apply translate-x-0;
+  }
+
+  .ink-text:hover {
+    @apply text-background;
+  }
+
+  .btn-invert {
+    @apply bg-foreground text-background border-2 border-foreground px-8 py-4 font-mono text-sm uppercase tracking-widest transition-all duration-300 ease-out;
+  }
+
+  .btn-invert:hover {
+    @apply bg-background text-foreground;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-foreground border-2 border-foreground px-8 py-4 font-mono text-sm uppercase tracking-widest transition-all duration-300 ease-out;
+  }
+
+  .btn-outline:hover {
+    @apply bg-foreground text-background;
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-24 py-24 md:py-32;
+  }
+
+  .text-display {
+    @apply font-sans text-5xl md:text-7xl lg:text-8xl font-black leading-none tracking-tighter;
+  }
+
+  .text-heading {
+    @apply font-sans text-3xl md:text-4xl lg:text-5xl font-bold leading-tight tracking-tight;
+  }
+
+  .text-subheading {
+    @apply font-mono text-xs md:text-sm uppercase tracking-[0.3em] font-medium;
+  }
+
+  .text-body {
+    @apply font-sans text-base md:text-lg leading-relaxed;
+  }
+
+  .card-invert {
+    @apply bg-background border-2 border-foreground p-6 md:p-8 transition-all duration-300 ease-out;
+  }
+
+  .card-invert:hover {
+    @apply bg-foreground text-background;
+  }
+
+  .card-invert:hover .card-tag {
+    @apply bg-background text-foreground;
+  }
+
+  .card-tag {
+    @apply bg-foreground text-background px-3 py-1 font-mono text-xs uppercase transition-all duration-300;
+  }
+
+  .timeline-item {
+    @apply relative pl-8 pb-12 border-l-2 border-foreground last:pb-0;
+  }
+
+  .timeline-item::before {
+    content: '';
+    @apply absolute left-[-9px] top-0 w-4 h-4 bg-foreground;
+  }
+
+  .nav-link {
+    @apply font-mono text-sm uppercase tracking-widest relative overflow-hidden;
+  }
+
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-0.5 bg-foreground transform translate-x-[-101%] transition-transform duration-300;
+  }
+
+  .nav-link:hover::after {
+    @apply translate-x-0;
+  }
+
+  .reveal-up {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+
+  .reveal-up.revealed {
+    @apply opacity-100 translate-y-0;
+  }
+
+  .skill-item {
+    @apply border-2 border-foreground px-4 py-2 font-mono text-sm transition-all duration-300;
+  }
+
+  .skill-item:hover {
+    @apply bg-foreground text-background;
+  }
+
+  /* Name Rain Animation */
+  .name-rain {
+    @apply absolute inset-0 overflow-hidden pointer-events-none;
+    z-index: 0;
+  }
+
+  .name-rain .name-column {
+    @apply absolute top-0 font-mono text-sm tracking-[0.5em] flex flex-col items-center;
+    opacity: 0.06;
+    color: hsl(var(--foreground));
+    animation: rain-fall linear infinite;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .name-rain .name-column span {
+    @apply block py-1;
+    animation: char-fade 2s ease-in-out infinite;
+  }
+
+  .name-rain-inverted .name-column {
+    color: hsl(var(--background));
+  }
+
+  /* Inverted Section */
+  .section-inverted {
+    @apply bg-foreground text-background;
+  }
+
+  .section-inverted .name-rain .name-column {
+    color: hsl(var(--background));
+  }
+}
+
+@layer utilities {
+  .animation-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animation-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .animation-delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .clip-inset-0 {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .clip-inset-full {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-100%);
+  }
+
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes char-fade {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-foreground;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page transition */
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms, transform 400ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 300ms;
+}
+
+/* Hover Magnify Effect */
+.hover-magnify {
+  @apply transition-transform duration-300 ease-out;
+  /* Removed inline-block to prevent layout shift */
+}
+
+.hover-magnify:hover {
+  @apply scale-110;
+}
+
+@keyframes soft-ripple {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+
+  25% {
+    transform: translateY(-2px) scale(1.02) skewX(1deg);
+  }
+
+  50% {
+    transform: translateY(2px) scale(0.99) skewX(-1deg);
+  }
+
+  75% {
+    transform: translateY(-1px) scale(1.01);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-soft-ripple {
+  animation: soft-ripple 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
